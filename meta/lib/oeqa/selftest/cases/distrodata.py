@@ -58,7 +58,7 @@ but their recipes claim otherwise by setting UPSTREAM_VERSION_UNKNOWN. Please re
             exceptions = ["musl", "newlib", "picolibc", "linux-yocto", "linux-dummy", "mesa-gl", "libgfortran", "libx11-compose-data",
                           "cve-update-nvd2-native", "barebox", "libglvnd"]
             # Skipped unless Ada is enabled
-            exceptions += ["gnat-native", "libada"]
+            exceptions += ["gnat-native", "gprbuild-native", "libada"]
             for i in exceptions:
                  if i in entry:
                      return True
