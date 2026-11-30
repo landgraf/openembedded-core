@@ -9,11 +9,17 @@ import re
 import glob as g
 import shutil
 import tempfile
+import unittest
 from oeqa.selftest.case import OESelftestTestCase
 from oeqa.core.decorator.data import skipIfMachine
 from oeqa.utils.commands import bitbake, get_bb_var, get_bb_vars
 import oeqa.utils.ftools as ftools
 from oeqa.core.decorator import OETestTag
+
+def skipIfNoGnat():
+    if not all(shutil.which(tool) for tool in ('gnatbind', 'gnatlink', 'gnatls', 'gnatmake')):
+        return unittest.skip("GNAT not installed")
+    return lambda f: f
 
 class ImageOptionsTests(OESelftestTestCase):
 
@@ -164,6 +170,28 @@ class ToolchainOptions(OESelftestTestCase):
         features = 'FORTRAN:forcevariable = ",fortran"\n'
         self.write_config(features)
         bitbake('fortran-helloworld')
+
+    @skipIfNoGnat()
+    def test_toolchain_ada(self):
+        """
+        Test that Ada works by building a Hello, World binary and a library.
+        """
+
+        features = 'ADA:forcevariable = ",ada"\n'
+        self.write_config(features)
+        bitbake('ada-helloworld ada-xmlada')
+
+    @skipIfNoGnat()
+    def test_toolchain_ada_vendor_lib64(self):
+        """
+        Test that Ada works with a vendor other than the default and lib64.
+        """
+
+        features = 'ADA:forcevariable = ",ada"\n'
+        features += 'TARGET_VENDOR = "-selftest"\n'
+        features += 'baselib = "lib64"\n'
+        self.write_config(features)
+        bitbake('ada-helloworld ada-xmlada')
 
 @OETestTag("yocto-mirrors")
 class SourceMirroring(OESelftestTestCase):
