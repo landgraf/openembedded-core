@@ -15,6 +15,16 @@ TARGET_ARCH[vardepvalue] = "${TARGET_ARCH}"
 
 require gcc-configure-common.inc
 
+# AI-Generated: written with Claude Code (Claude Opus 5.5)
+# The Ada front end is written in Ada and needs a matching native GNAT. It is
+# only built for the cross compiler, the SDK and target compilers don't have it.
+# The runtime and the tools are built separately: the former by libada, the
+# latter below as they only get built by default along with the runtime.
+LANGUAGES:append:class-cross = "${ADA}"
+DEPENDS:append:class-cross = "${@bb.utils.contains('ADA', ',ada', ' gnat-native', '', d)}"
+EXTRANATIVEPATH:append:class-cross = "${@bb.utils.contains('ADA', ',ada', ' gnat-native', '', d)}"
+EXTRA_OECONF:append:class-cross = "${@bb.utils.contains('ADA', ',ada', ' --disable-libada', '', d)}"
+
 # While we want the 'gnu' hash style, we explicitly set it to sysv here to
 # ensure that any recipe which doesn't obey our LDFLAGS (which also set it to
 # gnu) will hit a QA failure.
@@ -66,6 +76,14 @@ do_compile () {
 
 	oe_runmake all-host configure-target-libgcc
 	(cd ${B}/${TARGET_SYS}/libgcc; oe_runmake enable-execute-stack.c unwind.h md-unwind-support.h sfp-machine.h gthr-default.h)
+}
+
+do_compile:append:class-cross () {
+	if [ -n "${ADA}" ]; then
+		# The static libstdc++ isn't always available on the build host
+		sed -i -e '/^GCC_LINK_FLAGS/s/-static-libstdc++//' ${B}/gcc/ada/gcc-interface/Makefile
+		oe_runmake -C ${B}/gcc cross-gnattools
+	fi
 }
 
 INHIBIT_PACKAGE_STRIP = "1"
