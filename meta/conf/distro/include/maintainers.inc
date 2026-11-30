@@ -315,6 +315,7 @@ RECIPE_MAINTAINER:pn-lame = "Michael Opdenacker <michael.opdenacker@rootcommit.c
 RECIPE_MAINTAINER:pn-ldconfig-native = "Khem Raj <raj.khem@gmail.com>"
 RECIPE_MAINTAINER:pn-less = "Sumanth Gavini <sumanth.gavini@windriver.com>"
 RECIPE_MAINTAINER:pn-libacpi = "Unassigned <unassigned@yoctoproject.org>"
+RECIPE_MAINTAINER:pn-libada = "Pavel Zhukov <pavel@zhukoff.net>"
 RECIPE_MAINTAINER:pn-libadwaita = "Simone Weiß <simone.p.weiss@posteo.com>"
 RECIPE_MAINTAINER:pn-libaio = "Unassigned <unassigned@yoctoproject.org>"
 RECIPE_MAINTAINER:pn-libarchive = "Unassigned <unassigned@yoctoproject.org>"
